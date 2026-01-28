@@ -1,0 +1,15 @@
+# Python scripts
+bundle.py
+__pycache__/
+
+# Editor files
+.vscode/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log

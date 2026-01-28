@@ -1,0 +1,21 @@
+{
+    "name": "SEFAZ GO - Auditoria",
+    "short_name": "Auditoria GO",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#f0f2f5",
+    "theme_color": "#2a5298",
+    "description": "Material completo de revisão para Auditor Fiscal da Receita Estadual - SEFAZ GO",
+    "icons": [
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/2910/2910768.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/2910/2910768.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

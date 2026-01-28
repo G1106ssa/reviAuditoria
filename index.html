@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Material completo de revisão para Auditor Fiscal da Receita Estadual - SEFAZ GO">
+    <title>SEFAZ GO - Planejamento de Auditoria | Plataforma Completa de Estudos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2a5298">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2910/2910768.png">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW registrado!', reg))
+                    .catch(err => console.log('SW falhou:', err));
+            });
+        }
+    </script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="top-bar">
+        <div class="header-content">
+            <div class="logo">
+                <h1>📚 SEFAZ GO - Auditoria</h1>
+            </div>
+            <div class="header-controls">
+                <div class="streak-badge" id="streak-badge" style="display: none;">
+                    🔥 <span id="streak-count">0</span> dias
+                </div>
+                <button class="btn-icon" onclick="toggleTheme()" title="Alternar tema">🌓</button>
+                <button class="btn-icon" onclick="adjustFontSize(-1)" title="Diminuir fonte">A-</button>
+                <button class="btn-icon" onclick="adjustFontSize(1)" title="Aumentar fonte">A+</button>
+                <button class="btn-icon" onclick="resetProgress()" title="Resetar progresso">🗑️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container Principal -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="stats-card">
+                <h3>📊 Seu Progresso</h3>
+
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Questões Resolvidas</span>
+                        <span id="stat-resolvidas">0/60</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="prog-resolvidas" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Taxa de Acerto</span>
+                        <span id="stat-acerto">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="prog-acerto" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Questões Favoritas</span>
+                        <span id="stat-favoritas">0</span>
+                    </div>
+                </div>
+
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span>Comentadas Estudadas</span>
+                        <span id="stat-comentadas">0/5</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="prog-comentadas" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="daily-tip">
+                <h4>💡 Dica do Dia</h4>
+                <p id="daily-tip-text">O Planejamento de Auditoria não é uma fase isolada. É um processo contínuo e
+                    iterativo que começa na aceitação do cliente e se estende até a conclusão do trabalho.</p>
+            </div>
+
+            <div class="stats-card" style="margin-top: 1rem;">
+                <h3>⌨️ Atalhos</h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8;">
+                    <strong>← →</strong> Navegar<br>
+                    <strong>F</strong> Modo Foco<br>
+                    <strong>M</strong> Marcar Dúvida<br>
+                    <strong>Esc</strong> Sair Foco
+                </p>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            <!-- Tabs -->
+            <div class="tabs-container">
+                <button class="tab-button active" onclick="switchTab('conceitos', this)">
+                    📖 Conceitos
+                </button>
+                <button class="tab-button" onclick="switchTab('simulado', this)">
+                    📝 Simulado
+                </button>
+                <button class="tab-button" onclick="switchTab('resumo', this)">
+                    📋 Resumo
+                </button>
+                <button class="tab-button" onclick="switchTab('dashboard', this)">
+                    📈 Desempenho
+                </button>
+            </div>
+
+            <!-- Aba: Conceitos -->
+            <div id="conceitos" class="tab-content active">
+                <h2 style="margin-bottom: 1rem; color: var(--primary);">Conceitos Essenciais</h2>
+                <p style="margin-bottom: 2rem; color: var(--text-secondary);">
+                    Clique nos cartões para virar e estudar as definições.
+                    <span class="text-success" id="conceitos-studied" style="float: right; font-weight: 600;"></span>
+                </p>
+
+                <div class="concepts-grid" id="concepts-grid">
+                    <!-- Conceitos inseridos via JS -->
+                </div>
+            </div>
+
+            <!-- Aba: Simulado -->
+            <div id="simulado" class="tab-content">
+                <div class="controls-bar">
+                    <div class="search-box">
+                        <input type="text" id="search-input"
+                            placeholder="Buscar por palavra-chave (ex: materialidade, risco)..."
+                            onkeyup="debounceSearch()">
+                    </div>
+
+                    <div class="filter-group">
+                        <button class="filter-btn active" onclick="filterQuestions('todas', this)">Todas</button>
+                        <button class="filter-btn" onclick="filterQuestions('nao-respondidas', this)">Não
+                            Respondidas</button>
+                        <button class="filter-btn" onclick="filterQuestions('erradas', this)">Para Revisar</button>
+                        <button class="filter-btn" onclick="filterQuestions('favoritas', this)">⭐ Favoritas</button>
+                    </div>
+
+                    <button class="filter-btn" onclick="toggleFocusMode()"
+                        style="background: var(--primary); color: white;">
+                        🔍 Modo Foco
+                    </button>
+                </div>
+
+                <div class="questions-container" id="questions-container">
+                    <!-- Questões inseridas via JS -->
+                </div>
+
+                <div class="pagination" id="pagination"></div>
+            </div>
+
+            <!-- Aba: Resumo -->
+            <div id="resumo" class="tab-content">
+                <div style="max-width: 800px;">
+                    <h2 style="color: var(--primary); margin-bottom: 1.5rem;">Resumo Executivo</h2>
+
+                    <div class="question-card" style="margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">📋 Definição</h3>
+                        <p>O Planejamento de Auditoria compreende o estabelecimento de uma <strong>estratégia
+                                global</strong> e o desenvolvimento de um <strong>plano de auditoria detalhado</strong>
+                            para a execução da auditoria das demonstrações contábeis.</p>
+                    </div>
+
+                    <div class="question-card" style="margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">🎯 Objetivos Principais</h3>
+                        <ul style="margin-left: 1.5rem; line-height: 2;">
+                            <li>Dedicar atenção apropriada às áreas importantes da auditoria</li>
+                            <li>Identificar e avaliar riscos de distorção relevante</li>
+                            <li>Selecionar membros da equipe com capacidade e competência adequadas</li>
+                            <li>Coordenar o trabalho de outros auditores e especialistas</li>
+                            <li>Comunicar-se com a administração e responsáveis pela governança</li>
+                        </ul>
+                    </div>
+
+                    <div class="question-card" style="margin-bottom: 1.5rem;">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">🔑 Componentes Principais</h3>
+                        <ul style="margin-left: 1.5rem; line-height: 2;">
+                            <li><strong>Estratégia Global:</strong> Estabelece o alcance, época e direção da auditoria
+                            </li>
+                            <li><strong>Plano de Auditoria:</strong> Mais detalhado, inclui natureza, época e extensão
+                                dos procedimentos</li>
+                            <li><strong>Aceitação do Cliente:</strong> Entendimento sobre os termos do trabalho</li>
+                            <li><strong>Materialidade:</strong> Determinação do valor máximo de distorção relevante</li>
+                            <li><strong>Risco de Auditoria:</strong> Avaliação de riscos inerentes, de controle e de
+                                detecção</li>
+                        </ul>
+                    </div>
+
+                    <div class="question-card">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">⚖️ Características Importantes</h3>
+                        <div style="line-height: 2;">
+                            <p>✓ <strong>Contínuo e Iterativo:</strong> Não é uma fase isolada, continua ao longo de
+                                todo o trabalho</p>
+                            <p>✓ <strong>Documentado:</strong> Deve ser adequadamente documentado (característica
+                                obrigatória)</p>
+                            <p>✓ <strong>Flexível:</strong> Pode ser atualizado e alterado quando necessário</p>
+                            <p>✓ <strong>Profissional:</strong> Utiliza julgamento profissional do auditor</p>
+                            <p>✓ <strong>Normativo:</strong> Segue a NBC TA 300 (R1) e demais normas aplicáveis</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aba: Dashboard -->
+            <div id="dashboard" class="tab-content">
+                <h2 style="color: var(--primary); margin-bottom: 1.5rem;">📊 Análise de Desempenho</h2>
+
+                <div class="dashboard-grid">
+                    <div class="stat-card acertos">
+                        <div class="stat-label">Total de Acertos</div>
+                        <div class="stat-number" id="dash-acertos">0</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">Questões corretas</div>
+                    </div>
+
+                    <div class="stat-card erros">
+                        <div class="stat-label">Total de Erros</div>
+                        <div class="stat-number" id="dash-erros">0</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">Para revisar</div>
+                    </div>
+
+                    <div class="stat-card pendentes">
+                        <div class="stat-label">Não Respondidas</div>
+                        <div class="stat-number" id="dash-pendentes">60</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">Aguardando</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-label">Precisão Geral</div>
+                        <div class="stat-number" id="dash-precisao">0%</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">Taxa de acerto</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3 class="chart-title">Desempenho por Categoria</h3>
+                    <div class="progress-list">
+                        <div class="progress-item-chart">
+                            <div class="progress-topic">Comentadas</div>
+                            <div class="progress-bar-chart">
+                                <div class="progress-fill-chart fill-good" id="chart-comentadas" style="width: 0%">0%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress-item-chart">
+                            <div class="progress-topic">Não Comentadas</div>
+                            <div class="progress-bar-chart">
+                                <div class="progress-fill-chart fill-medium" id="chart-nao-comentadas"
+                                    style="width: 0%">0%</div>
+                            </div>
+                        </div>
+                        <div class="progress-item-chart">
+                            <div class="progress-topic">Complementares</div>
+                            <div class="progress-bar-chart">
+                                <div class="progress-fill-chart fill-good" id="chart-complementares" style="width: 0%">
+                                    0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3 class="chart-title">Últimas Atividades</h3>
+                    <div id="activity-log" style="max-height: 300px; overflow-y: auto;">
+                        <p style="color: var(--text-secondary); text-align: center; padding: 2rem;">
+                            Nenhuma atividade registrada ainda. Comece a resolver questões!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modo Foco Overlay -->
+    <div class="focus-mode-overlay" id="focus-mode">
+        <div class="focus-header">
+            <h2>Modo Foco - Questão <span id="focus-number">1</span>/60</h2>
+            <button class="btn-exit-focus" onclick="toggleFocusMode()">✕ Sair do Modo Foco (Esc)</button>
+        </div>
+        <div class="focus-content" id="focus-content">
+            <!-- Conteúdo da questão em foco -->
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
