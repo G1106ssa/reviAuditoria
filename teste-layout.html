@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Layout — Bento | SEFAZ GO Auditoria</title>
+
+    <!-- Opções de fonte para teste (carregadas do Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ============================================
+           TOKENS
+           ============================================ */
+        :root {
+            /* Fonte controlada pelo seletor (padrão: a do app) */
+            --font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+            /* Paleta escura (bento) */
+            --bg: #08090d;
+            --bg-elev: #0e1016;
+            --card: #12141c;
+            --card-hi: #171a24;
+            --line: rgba(255, 255, 255, 0.07);
+            --line-hi: rgba(255, 255, 255, 0.14);
+
+            --txt: #f2f3f7;
+            --txt-2: #9ba1b0;
+            --txt-3: #6b7280;
+
+            --gold: #f2c14e;
+            --blue: #5b9cf5;
+            --green: #3ddc97;
+            --red: #ff6b6b;
+
+            --r-lg: 20px;
+            --r-md: 14px;
+            --r-sm: 10px;
+
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg);
+            color: var(--txt);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Brilho ambiente de fundo */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(900px 500px at 12% -8%, rgba(91, 156, 245, 0.14), transparent 60%),
+                radial-gradient(700px 460px at 92% 4%, rgba(242, 193, 78, 0.10), transparent 62%);
+            z-index: 0;
+        }
+
+        .shell {
+            position: relative;
+            z-index: 1;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 4rem;
+        }
+
+        /* ============================================
+           NAV
+           ============================================ */
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 0.75rem 1rem;
+            margin-bottom: 2rem;
+            background: rgba(18, 20, 28, 0.7);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-size: 0.98rem;
+        }
+
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: linear-gradient(140deg, var(--blue), #2a5298);
+            font-size: 0.9rem;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .font-picker {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+        }
+
+        .font-picker > span {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--txt-3);
+            padding: 0 0.45rem 0 0.55rem;
+            font-weight: 600;
+        }
+
+        .fbtn {
+            border: 0;
+            background: transparent;
+            color: var(--txt-2);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.4rem 0.7rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s var(--ease);
+            white-space: nowrap;
+        }
+
+        .fbtn:hover {
+            color: var(--txt);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .fbtn.on {
+            background: var(--txt);
+            color: #0b0c11;
+        }
+
+        /* ============================================
+           HERO
+           ============================================ */
+        .hero {
+            margin-bottom: 1.25rem;
+            padding: 0 0.25rem;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid var(--line-hi);
+            background: rgba(255, 255, 255, 0.03);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--txt-2);
+            margin-bottom: 1.1rem;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.18);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5.2vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.04;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            background: linear-gradient(100deg, var(--gold), #ffe6a3 55%, var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--txt-2);
+            max-width: 56ch;
+            font-size: 1.02rem;
+        }
+
+        /* ============================================
+           BENTO GRID
+           ============================================ */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin-top: 1.75rem;
+        }
+
+        .cell {
+            position: relative;
+            background: linear-gradient(168deg, var(--card-hi), var(--card));
+            border: 1px solid var(--line);
+            border-radius: var(--r-lg);
+            padding: 1.35rem;
+            overflow: hidden;
+            transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+        }
+
+        .cell::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 42%);
+        }
+
+        .cell:hover {
+            transform: translateY(-3px);
+            border-color: var(--line-hi);
+        }
+
+        /* Spans */
+        .s2 { grid-column: span 2; }
+        .s3 { grid-column: span 3; }
+        .s4 { grid-column: span 4; }
+
+        .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--txt-3);
+            margin-bottom: 0.9rem;
+        }
+
+        .metric {
+            font-family: var(--font-ui);
+            font-size: clamp(2.1rem, 4.4vw, 2.9rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .metric small {
+            font-size: 0.42em;
+            font-weight: 600;
+            color: var(--txt-3);
+            letter-spacing: -0.01em;
+        }
+
+        .sub {
+            margin-top: 0.55rem;
+            font-size: 0.82rem;
+            color: var(--txt-2);
+        }
+
+        .up { color: var(--green); font-weight: 600; }
+        .down { color: var(--red); font-weight: 600; }
+
+        /* Card destaque: progresso */
+        .feature {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .ring {
+            --pct: 42;
+            width: 128px;
+            height: 128px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background:
+                conic-gradient(var(--gold) calc(var(--pct) * 1%), rgba(255, 255, 255, 0.07) 0);
+            position: relative;
+        }
+
+        .ring::before {
+            content: '';
+            position: absolute;
+            inset: 11px;
+            border-radius: 50%;
+            background: var(--card);
+        }
+
+        .ring b {
+            position: relative;
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .feature-body { flex: 1; min-width: 200px; }
+
+        .feature-body h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-body p {
+            color: var(--txt-2);
+            font-size: 0.9rem;
+            margin-bottom: 1.1rem;
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.25rem;
+            border: 0;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            cursor: pointer;
+            transition: all 0.25s var(--ease);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #1a1406;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.09);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--txt);
+            border: 1px solid var(--line-hi);
+        }
+
+        .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+
+        /* Barras de progresso */
+        .bars { display: grid; gap: 0.9rem; margin-top: 0.3rem; }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.35rem 0.75rem;
+            font-size: 0.84rem;
+        }
+
+        .bar-row span:last-child {
+            color: var(--txt-2);
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+        }
+
+        .track {
+            grid-column: 1 / -1;
+            height: 7px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.07);
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--blue), #8ec5ff);
+        }
+
+        .fill.g { background: linear-gradient(90deg, var(--green), #9df3cd); }
+        .fill.y { background: linear-gradient(90deg, var(--gold), #ffe6a3); }
+
+        /* Amostra de tipografia */
+        .type-sample p {
+            color: var(--txt-2);
+            font-size: 0.92rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .weights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.1rem;
+            align-items: baseline;
+        }
+
+        .weights span { letter-spacing: -0.02em; }
+
+        .num-sample {
+            margin-top: 1rem;
+            font-variant-numeric: tabular-nums;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .code {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--txt-2);
+            margin-top: 0.8rem;
+            padding: 0.55rem 0.75rem;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid var(--line);
+            border-radius: var(--r-sm);
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        /* Lista de conceitos */
+        .list { display: grid; gap: 0.55rem; }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.7rem 0.85rem;
+            border-radius: var(--r-md);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--line);
+            font-size: 0.88rem;
+            transition: all 0.2s var(--ease);
+        }
+
+        .list-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateX(2px);
+        }
+
+        .chip {
+            margin-left: auto;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 0.2rem 0.5rem;
+            border-radius: 99px;
+        }
+
+        .chip.ok { background: rgba(61, 220, 151, 0.14); color: var(--green); }
+        .chip.wait { background: rgba(242, 193, 78, 0.14); color: var(--gold); }
+
+        .ico {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 0.85rem;
+        }
+
+        /* Rodapé */
+        .foot {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            color: var(--txt-3);
+        }
+
+        /* ============================================
+           RESPONSIVO
+           ============================================ */
+        @media (max-width: 860px) {
+            .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .s3, .s4 { grid-column: span 2; }
+        }
+
+        @media (max-width: 520px) {
+            .shell { padding: 1rem 0.9rem 3rem; }
+            .bento { grid-template-columns: 1fr; }
+            .s2, .s3, .s4 { grid-column: span 1; }
+            .nav { border-radius: var(--r-lg); }
+            .font-picker { width: 100%; overflow-x: auto; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+        <!-- NAV -->
+        <nav class="nav">
+            <div class="brand">
+                <span class="brand-mark">📚</span>
+                SEFAZ GO · Auditoria
+            </div>
+
+            <div class="nav-right">
+                <div class="font-picker" id="font-picker">
+                    <span>Fonte</span>
+                    <button class="fbtn on" data-font="'Segoe UI', system-ui, -apple-system, sans-serif">Segoe UI</button>
+                    <button class="fbtn" data-font="'Inter', system-ui, sans-serif">Inter</button>
+                    <button class="fbtn" data-font="'Space Grotesk', system-ui, sans-serif">Space Grotesk</button>
+                    <button class="fbtn" data-font="'Sora', system-ui, sans-serif">Sora</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO -->
+        <header class="hero">
+            <span class="pill"><span class="dot"></span> Tela de teste — não publicada</span>
+            <h1>Planejamento de<br><em>Auditoria</em> em bento.</h1>
+            <p>Mesmo conteúdo do app, reorganizado em grid bento com tema escuro. Troque a fonte no seletor acima para
+                comparar as opções.</p>
+        </header>
+
+        <!-- BENTO -->
+        <section class="bento">
+            <!-- Destaque: progresso -->
+            <div class="cell s3 feature">
+                <div class="ring" style="--pct: 42"><b>42%</b></div>
+                <div class="feature-body">
+                    <h3>Você está a 35 questões da meta</h3>
+                    <p>25 de 60 questões resolvidas · taxa de acerto de 78% nas últimas 10.</p>
+                    <button class="btn btn-gold">▶ Continuar simulado</button>
+                    <button class="btn btn-ghost" style="margin-left: 0.5rem;">Modo foco</button>
+                </div>
+            </div>
+
+            <!-- Streak -->
+            <div class="cell">
+                <div class="label">Sequência</div>
+                <div class="metric">7<small> dias</small></div>
+                <div class="sub">🔥 Melhor: <span class="up">12 dias</span></div>
+            </div>
+
+            <!-- Acertos -->
+            <div class="cell">
+                <div class="label">Acertos</div>
+                <div class="metric" style="color: var(--green)">19</div>
+                <div class="sub"><span class="up">↑ 6</span> esta semana</div>
+            </div>
+
+            <!-- Erros -->
+            <div class="cell">
+                <div class="label">Para revisar</div>
+                <div class="metric" style="color: var(--red)">6</div>
+                <div class="sub"><span class="down">↓ 2</span> desde ontem</div>
+            </div>
+
+            <!-- Desempenho por categoria -->
+            <div class="cell s2">
+                <div class="label">Desempenho por categoria</div>
+                <div class="bars">
+                    <div class="bar-row">
+                        <span>Comentadas</span><span>80%</span>
+                        <div class="track"><div class="fill g" style="width: 80%"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <span>Não comentadas</span><span>54%</span>
+                        <div class="track"><div class="fill" style="width: 54%"></div></div>
+                    </div>
+                    <div class="bar-row">
+                        <span>Complementares</span><span>31%</span>
+                        <div class="track"><div class="fill y" style="width: 31%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Amostra tipográfica -->
+            <div class="cell s2 type-sample">
+                <div class="label">Amostra da fonte · <span id="font-name">Segoe UI</span></div>
+                <p>O planejamento de auditoria é contínuo e iterativo — começa na aceitação do cliente.</p>
+                <div class="weights">
+                    <span style="font-weight:400">Regular</span>
+                    <span style="font-weight:500">Medium</span>
+                    <span style="font-weight:600">Semibold</span>
+                    <span style="font-weight:700">Bold</span>
+                </div>
+                <div class="num-sample">0123456789 · R$ 1.428,90 · 42%</div>
+                <code class="code">NBC TA 300 (R1) — materialidade &amp; risco</code>
+            </div>
+
+            <!-- Conceitos -->
+            <div class="cell s2">
+                <div class="label">Conceitos essenciais</div>
+                <div class="list">
+                    <div class="list-item"><span class="ico">🎯</span> Estratégia global <span class="chip ok">visto</span></div>
+                    <div class="list-item"><span class="ico">📐</span> Materialidade <span class="chip ok">visto</span></div>
+                    <div class="list-item"><span class="ico">⚠️</span> Risco de detecção <span class="chip wait">pendente</span></div>
+                    <div class="list-item"><span class="ico">🗂️</span> Plano de auditoria <span class="chip wait">pendente</span></div>
+                </div>
+            </div>
+
+            <!-- Dica do dia -->
+            <div class="cell s2">
+                <div class="label">💡 Dica do dia</div>
+                <p style="color: var(--txt-2); font-size: 0.94rem; line-height: 1.65;">
+                    O planejamento <strong style="color: var(--txt)">não é uma fase isolada</strong>. É um processo
+                    contínuo que começa na aceitação do cliente e se estende até a conclusão do trabalho.
+                </p>
+                <div class="sub" style="margin-top: 1rem; color: var(--txt-3)">NBC TA 300 (R1) · item 6</div>
+            </div>
+        </section>
+
+        <footer class="foot">
+            <span>Tela de teste local · <code style="font-family: var(--font-mono)">teste-layout.html</code></span>
+            <span>Layout bento · tema escuro</span>
+        </footer>
+    </div>
+
+    <script>
+        const picker = document.getElementById('font-picker');
+        const nameEl = document.getElementById('font-name');
+
+        picker.addEventListener('click', (e) => {
+            const btn = e.target.closest('.fbtn');
+            if (!btn) return;
+
+            picker.querySelectorAll('.fbtn').forEach(b => b.classList.remove('on'));
+            btn.classList.add('on');
+
+            document.documentElement.style.setProperty('--font-ui', btn.dataset.font);
+            nameEl.textContent = btn.textContent.trim();
+        });
+    </script>
+</body>
+
+</html>
